@@ -20,14 +20,14 @@ body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
-/* carrossel
-.photo{touch-action:pan-y}
-.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:34px;height:34px;border-radius:50%;background:rgba(255,250,243,.92);color:var(--ink);font-size:1.4rem;line-height:1;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-.arrow.prev{left:10px}
-.arrow.next{right:10px}
-.dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:2}
-.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(0,0,0,.2);transition:.2s}
-.dots i.on{background:#fff;width:18px;border-radius:4px}
+/* carrossel */
+.photo{position:relative;touch-action:pan-y}
+.photo .arrow{position:absolute!important;top:50%;transform:translateY(-50%);z-index:5;width:36px;height:36px;border-radius:50%;background:rgba(255,250,243,.95)!important;color:#3b2a1e!important;font-size:1.5rem;line-height:1;display:flex!important;align-items:center;justify-content:center;padding:0 0 3px;border:0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.photo .arrow.prev{left:10px}
+.photo .arrow.next{right:10px}
+.photo .dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:5;pointer-events:none}
+.photo .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 0 0 1px rgba(0,0,0,.25);transition:.2s}
+.photo .dots i.on{background:#fff;width:18px;border-radius:4px}
 
 /* Header */
 .topbar{background:var(--sun);color:var(--ink);font-weight:500;text-align:center;font-size:.78rem;padding:7px 12px;padding-top:calc(7px + env(safe-area-inset-top,0px))}
@@ -182,7 +182,7 @@ const COLORS = {
   dourado:   { name: "Dourado",   hex: "#c9a227" },
   marmore:   { name: "Mármore",   hex: "#e6e6e6" },
   bege:      { name: "Bege",      hex: "#e2d2bd" },
-  cor_unica: { name: "Cor única", hex: "#afafaf" }
+  cor_unica: { name: " ", hex: "#afafaf" }
 };
 const pick = (...keys) => keys.map(k => COLORS[k]);
 
@@ -190,57 +190,57 @@ const PRODUCTS = [
   {
     id: "fid-001", category: "Fidget Toys", name: "Cubo Infinito",
     description: "Cubo articulado infinito. Silencioso e ótimo para aliviar a ansiedade.",
-    price: 10.00, images: ["imagens/cubo-infinito.jpg"], colors: pick("vermelho","laranja","amarelo","verde","azul","roxo","rosa","preto","branco")
+    price: 10.00, images: ["imagens/cubo-infinito.png", "imagens/cubo-infinito-med.png"], colors: pick("vermelho","laranja","amarelo","verde","azul","roxo","rosa","preto","branco")
   },
   {
     id: "nat-001", category: "Natal", name: "Lâmpada Árvore de Natal",
     description: "Árvore branca com led. Leve, resistente e fácil de combinar.",
-    price: 19.90, images: ["imagens/arvore-branca.jpg"], colors: pick("cor_unica")
+    price: 19.90, images: ["imagens/arvore-branca.jpg", "imagens/arvore-branca-med.png"], colors: pick("cor_unica")
   },
   {
     id: "nat-002", category: "Natal", name: "Árvore de natal com vela",
     description: "Árvore de natal verde com vela led. Luz aconchegante com sombras de estrela.",
-    price: 21.90, images: ["imagens/arvore-verde.jpg"], colors: pick("cor_unica")
+    price: 34.90, images: ["imagens/arvore-verde.jpg", "imagens/arvore-verde-med.png"], colors: pick("cor_unica")
   },
   {
     id: "nat-003", category: "Natal", name: "Bandeja com Presépio e Árvore de Natal",
     description: "Presépio minimalista com bandeja e árvore de natal. Simples e moderno.",
-    price: 39.90, images: ["imagens/presepio-minimalista.jpg"], colors: pick("cor_unica")
+    price: 39.90, images: ["imagens/presepio-minimalista.jpg", "imagens/presepio-minimalista-med.png"], colors: pick("cor_unica")
   },
   {
     id: "nat-004", category: "Natal", name: "Presépio Sagrada Família",
     description: "Presépio Sagrada família. Inclui 3 peças: Jesus, Maria e José",
-    price: 64.95, images: ["imagens/presepio-colorido.jpg"], colors: pick("cor_unica")
+    price: 64.95, images: ["imagens/presepio-colorido.jpg", "imagens/presepio-colorido-med.png"], colors: pick("cor_unica")
   },
   {
     id: "nat-005", category: "Natal", name: "Enfeite de Árvore de Natal",
     description: "Enfeite em formato de presente. Suas melhores memórias decorando sua árvore.",
-    price: 8.90, images: ["imagens/presente-dourado.jpg", "imagens/presente-verde.jpg"], colors: pick("dourado", "verde")
+    price: 8.90, images: ["imagens/presente-dourado.jpg", "imagens/presente-dourado-med.png"], colors: pick("dourado", "verde")
   },  
   {
     id: "nat-006", category: "Natal", name: "Porta-terço",
     description: "Porta-terço Nossa senhora do Rosário. Ideal para presentear.",
-    price: 22.90, images: ["imagens/porta-terco.jpg"], colors: pick("marmore", "branco", "bege")
+    price: 22.90, images: ["imagens/porta-terco.jpg", "imagens/porta-terco-med.png"], colors: pick("marmore", "branco", "bege")
   },
   {
     id: "nat-007", category: "Natal", name: "Kit Natalino",
     description: "Papai Noel, rena, boneco de neve e árvore sobre uma bandeja.",
-    price: 39.90, images: ["imagens/kit-natalino.jpg"], colors: pick("cor_unica")
+    price: 39.90, images: ["imagens/kit-natalino.jpg", "imagens/kit-natalino-med.png"], colors: pick("cor_unica")
   },
   {
     id: "nat-008", category: "Natal", name: "Árvore de Natal Moderna",
     description: "Árvore de natal dourada com design minimalista, simples e elegante.",
-    price: 19.90, images: ["imagens/arvore-moderna.jpg"], colors: pick("dourado", "vermelho", "verde")
+    price: 19.90, images: ["imagens/arvore-moderna.jpg", "imagens/arvore-moderna-med.png"], colors: pick("dourado", "vermelho", "verde")
   },
   {
     id: "nat-009", category: "Natal", name: "Calendário do Advento",
     description: "Calendário do advento 25 dias contagem progressiva até o natal.",
-    price: 59.90, images: ["imagens/calendario-advento.png"], colors: pick("cor_unica")
+    price: 59.90, images: ["imagens/calendario-advento.png", "imagens/calendario-advento-med.png"], colors: pick("cor_unica")
   },
   {
     id: "nat-010", category: "Natal", name: "Estrela de Topo",
     description: "Estrela de topo para árvore de natal. Ideal para completar o visual da sua árvore.",
-    price: 14.90, images: ["imagens/estrela-topo.jpg"], colors: pick("cor_unica")
+    price: 14.90, images: ["imagens/estrela-topo.jpg", "imagens/estrela-topo-med.png" ], colors: pick("cor_unica")
   }
 ];
 
@@ -353,8 +353,6 @@ function refreshCard(id) {
 $("#grid").addEventListener("click", e => {
   const card = e.target.closest(".card"); if (!card) return;
   const id = card.dataset.id;
-  const arrow = e.target.closest(".arrow");
-  if (arrow) { moveImg(id, +arrow.dataset.img); return; }
   const sw = e.target.closest(".sw");
   if (sw) { state.colorSel[id] = +sw.dataset.color; refreshCard(id); renderCart(); return; }
   const act = e.target.closest("[data-act]")?.dataset.act;
@@ -436,7 +434,12 @@ $("#grid").addEventListener("touchend", e => {
   if (card && Math.abs(dx) > 40) moveImg(card.dataset.id, dx < 0 ? 1 : -1);
   touchX = null;
 });
-
+document.addEventListener("click", e => {
+  const arrow = e.target.closest(".arrow");
+  if (!arrow) return;
+  const card = arrow.closest(".card");
+  moveImg(card.dataset.id, +arrow.dataset.img);
+});
 </script>
 </body>
 </html>
